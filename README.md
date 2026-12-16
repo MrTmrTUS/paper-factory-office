@@ -22,9 +22,7 @@ Chế độ chạy thử chỉ cần Python.
 
 ## 2. Tải về
 
-Repo đang để riêng tư, nên anh tải bằng tài khoản GitHub của anh.
-
-**Cách 1, dễ nhất:** mở trang repo trên GitHub (đã đăng nhập) → nút xanh **Code** → **Download ZIP** → giải nén, ví dụ vào `D:\paper-factory-office`.
+**Cách 1, dễ nhất:** mở https://github.com/MrTmrTUS/paper-factory-office → nút xanh **Code** → **Download ZIP** → giải nén, ví dụ vào `D:\paper-factory-office`.
 
 **Cách 2, dùng git** (cập nhật về sau chỉ cần `git pull`):
 
@@ -32,8 +30,6 @@ Repo đang để riêng tư, nên anh tải bằng tài khoản GitHub của anh
 cd /d D:\
 git clone https://github.com/MrTmrTUS/paper-factory-office.git
 ```
-
-Lần đầu Windows sẽ mở cửa sổ đăng nhập GitHub.
 
 ## 3. Chạy thử (không cần Claude)
 
