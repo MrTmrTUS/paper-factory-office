@@ -1,0 +1,57 @@
+{
+  "_ghi_chu": "Quy trình hiện trên giao diện. Sửa tệp này nếu anh đổi bước hay điểm duyệt trong SKILL.md.",
+  "agent_prefix": "pf-",
+  "coordinator": {
+    "id": "coordinator",
+    "label": "Điều phối viên",
+    "description": "Phiên chính chạy skill paper-factory, giao việc cho các agent và dừng ở điểm duyệt.",
+    "color": "#1f2a44"
+  },
+  "stages": [
+    {"id": "P0", "name": "Khởi tạo dự án", "checkpoints": []},
+    {"id": "P1", "name": "Định hình vấn đề", "checkpoints": ["CP1"]},
+    {"id": "P2", "name": "Lý thuyết và dàn ý", "checkpoints": ["CP2"]},
+    {"id": "P3", "name": "Thiết kế và khóa plan", "checkpoints": ["CP3"]},
+    {"id": "P4", "name": "Dữ liệu và phân tích", "checkpoints": ["CP4", "CP5"]},
+    {"id": "P5", "name": "Chọn tạp chí", "checkpoints": ["CP6"]},
+    {"id": "P6", "name": "Viết bản thảo", "checkpoints": []},
+    {"id": "P7", "name": "Phản biện và kiểm chứng", "checkpoints": ["CP7"]},
+    {"id": "P8", "name": "Hồ sơ nộp", "checkpoints": ["CP8"]},
+    {"id": "P9", "name": "Trả lời reviewer", "checkpoints": ["CP9"]}
+  ],
+  "checkpoints": {
+    "CP1": "Vấn đề nghiên cứu, RQ, loại bài, đóng góp dự kiến",
+    "CP2": "Dàn ý, contribution statement, giả thuyết hoặc mệnh đề",
+    "CP3": "Thiết kế, cỡ mẫu, hướng dẫn báo cáo; khóa analysis plan",
+    "CP4": "Bức tranh dữ liệu; hướng và cấu trúc bài",
+    "CP5": "Kết quả, mức khẳng định, phân tích nào vào bài",
+    "CP6": "Tạp chí đích",
+    "CP7": "Mục phản biện nào sửa; chốt bản thảo",
+    "CP8": "Hồ sơ nộp (anh tự nộp)",
+    "CP9": "Hướng trả lời từng nhận xét; thư trả lời"
+  },
+  "command_stage": {
+    "/pf-y-tuong": "P1",
+    "/pf-tong-quan": "P1",
+    "/pf-thiet-ke": "P3",
+    "/pf-phan-tich": "P4",
+    "/pf-tap-chi": "P5",
+    "/pf-viet": "P6",
+    "/pf-phan-bien": "P7",
+    "/pf-kiem-nguon": "P7",
+    "/pf-nop-bai": "P8",
+    "/pf-tra-loi-reviewer": "P9"
+  },
+  "agent_stage_hint": {
+    "pf-ideation": "P1",
+    "pf-methodologist": "P3",
+    "pf-analyst": "P4",
+    "pf-journal-scout": "P5",
+    "pf-writer": "P6",
+    "pf-reviewer": "P7",
+    "pf-citation-checker": "P7",
+    "pf-submission": "P8"
+  },
+  "commands": ["viet-bai-bao", "pf-", "paper-factory"],
+  "labels": {}
+}

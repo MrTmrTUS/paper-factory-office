@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="pf-token" content="__PF_TOKEN__">
+  <title>Văn phòng paper-factory</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">📄</span>
+      <div>
+        <h1>Văn phòng paper-factory</h1>
+        <p class="sub" id="sub">Đội 10 agent viết bài báo</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="mode-switch" role="tablist" aria-label="Chế độ">
+        <button id="mode-demo" role="tab">Chạy thử</button>
+        <button id="mode-real" role="tab">Chạy thật</button>
+      </div>
+      <span id="status-chip" class="chip idle">Sẵn sàng</span>
+      <button id="open-settings" class="ghost" title="Cài đặt">⚙ Cài đặt</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-area">
+      <div class="banner" id="banner">
+        <span class="banner-step" id="banner-step">Sẵn sàng</span>
+        <span class="banner-text" id="banner-text">Chọn lệnh và bấm Bắt đầu</span>
+      </div>
+      <div class="office-wrap" id="office-wrap">
+        <svg id="office" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Văn phòng các agent"></svg>
+        <div id="overlay" class="overlay"></div>
+      </div>
+      <ol class="stepper" id="stepper"></ol>
+      <div class="legend">
+        <span><i class="dot idle"></i>Chờ việc</span>
+        <span><i class="dot working"></i>Đang làm</span>
+        <span><i class="dot done"></i>Xong lượt</span>
+        <span><i class="dot waiting"></i>Chờ anh duyệt</span>
+        <span><i class="dot error"></i>Lỗi</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card" id="warn-card" hidden></div>
+
+      <div class="card" id="start-card">
+        <h2>Bắt đầu</h2>
+        <div id="start-real">
+          <label for="cmd">Lệnh</label>
+          <select id="cmd"></select>
+          <p class="hint" id="cmd-hint"></p>
+          <label for="prompt">Mô tả ý tưởng hoặc mã dự án</label>
+          <textarea id="prompt" rows="4" placeholder="Ví dụ: ý tưởng bài về ... / hoặc mã dự án đã có"></textarea>
+          <label class="check"><input type="checkbox" id="resume"> Làm tiếp phiên trước</label>
+        </div>
+        <p id="start-demo" class="hint">Chạy thử giả lập cả quy trình P0–P9 để anh xem giao diện. Không gọi Claude, không tốn usage, không đụng vào kho.</p>
+        <div class="row">
+          <button id="start-btn" class="primary">Bắt đầu</button>
+          <button id="stop-btn" class="danger" hidden>Dừng</button>
+        </div>
+      </div>
+
+      <div class="card checkpoint" id="cp-card" hidden>
+        <h2 id="cp-title">Điều phối viên hỏi anh</h2>
+        <p class="cp-desc" id="cp-desc"></p>
+        <div class="cp-text md" id="cp-text"></div>
+        <textarea id="reply" rows="3" placeholder="Trả lời, hoặc ghi điều cần sửa…"></textarea>
+        <div class="row">
+          <button id="approve-btn" class="primary">Duyệt, làm tiếp</button>
+          <button id="reply-btn">Gửi trả lời</button>
+        </div>
+      </div>
+
+      <div class="card feed-card">
+        <div class="feed-head">
+          <h2>Nhật ký</h2>
+          <label class="check small"><input type="checkbox" id="show-tools" checked> Hiện thao tác</label>
+        </div>
+        <ol class="feed" id="feed"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <div id="agent-pop" class="agent-pop" hidden></div>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Cài đặt</h2>
+      <label for="s-vault">Thư mục kho (có <code>.claude\agents\paper-factory\</code>)</label>
+      <input id="s-vault" type="text" placeholder="D:\Paperbrain">
+      <label for="s-perm">Quyền của Claude khi chạy nền</label>
+      <select id="s-perm">
+        <option value="acceptEdits">acceptEdits: tự ghi tệp; lệnh khác theo danh sách cho phép (khuyên dùng)</option>
+        <option value="default">default: chỉ những gì danh sách cho phép</option>
+        <option value="plan">plan: chỉ đọc và lập kế hoạch</option>
+        <option value="bypassPermissions">bypassPermissions: bỏ mọi kiểm tra (rủi ro cao)</option>
+      </select>
+      <label for="s-tools">Công cụ được phép (mỗi dòng một mục, cú pháp của Claude Code)</label>
+      <textarea id="s-tools" rows="6"></textarea>
+      <label for="s-model">Model cho điều phối viên (để trống: theo mặc định của anh)</label>
+      <input id="s-model" type="text" placeholder="opus, sonnet…">
+      <label for="s-claude">Đường dẫn lệnh claude (để trống: tự tìm)</label>
+      <input id="s-claude" type="text" placeholder="claude">
+      <label for="s-speed">Tốc độ chạy thử</label>
+      <input id="s-speed" type="range" min="0.25" max="4" step="0.25">
+      <p class="hint" id="s-info"></p>
+      <p class="error" id="s-error"></p>
+      <div class="row">
+        <button value="cancel" class="ghost">Đóng</button>
+        <button id="s-save" value="default" class="primary">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/office.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
